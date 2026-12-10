@@ -1,5 +1,9 @@
 # Placer — Minecraft Bedrock Add-on
 
+<p align="center">
+  <img src="docs/images/placer-promo.png" alt="Placer Add-on – showcasing the Placer block" width="100%">
+</p>
+
 A custom **Placer** block for Minecraft Bedrock Edition (1.26.45). The Placer looks and behaves like a Dispenser/Dropper, but with one narrow purpose: when powered by redstone, it takes one block from its 9-slot inventory and **places it directly in front of itself**.
 
 ```text
@@ -23,7 +27,7 @@ One block is placed directly in front
 - **Directional block** — the front faces the player when placed, like a Dispenser, in all six directions (including straight up and down for vertical building). Front face has a distinct texture.
 - **9-slot inventory** — proper container semantics: stack limits, merging, partial insertion, swapping, per-block persistence that survives `/reload all`.
 - **Redstone activation** — one redstone pulse places exactly one block in front of the Placer and decrements the source stack.
-- **Hopper support** (planned) — hoppers insert/extract from every side *except* the front, which is the output face.
+- **Hopper support** (planned) — hoppers insert/extract from every side _except_ the front, which is the output face.
 
 It deliberately does **not** reproduce general Dispenser behaviour (water buckets, bone meal, arrows, minecarts, etc.). Only placeable blocks are handled.
 
@@ -87,21 +91,21 @@ Then iterate by editing the source and running `/reload all` in-game.
 
 ### Building distributable packs
 
-- **Locally (Windows):** run the *Build Placer Add-on* VS Code task, or `scripts/build.ps1`. Output lands in `dist/`.
+- **Locally (Windows):** run the _Build Placer Add-on_ VS Code task, or `scripts/build.ps1`. Output lands in `dist/`.
 - **CI:** every push to `main` builds artifacts. Pushing a `v*` tag that matches the manifest versions creates a GitHub release with `Placer.mcaddon`, `Placer_BP.mcpack`, and `Placer_RP.mcpack`.
 
 ## Implementation status
 
-| Phase | Description | Status |
-|-------|-------------|--------|
-| 1 | Orientation — front face tracks player placement direction | ✅ Done |
-| 2 | Inventory backend — 9 slots on world dynamic properties | ✅ Done |
-| 3 | UI — 3×3 container-style interface via JSON UI (real item icons, stack counts, player inventory below; click-to-transfer) | ✅ Done |
-| 4 | Hopper interaction — insertion from above and non-front sides, extraction from below, vanilla rate (1 item / 8 ticks per hopper), redstone-locked hoppers respected | ✅ Done |
-| 5 | Block placement on redstone activation (rising edge → place one block in front, random eligible slot, dispenser sounds) | ✅ Done |
-| 6 | Edge cases — contents drop on any destruction (mining, explosions), rapid-pulse safe; placement-validity and protected-area items closed as documented limitations | ✅ Done |
+| Phase | Description                                                                                                                                                         | Status  |
+| ----- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------- |
+| 1     | Orientation — front face tracks player placement direction                                                                                                          | ✅ Done |
+| 2     | Inventory backend — 9 slots on world dynamic properties                                                                                                             | ✅ Done |
+| 3     | UI — 3×3 container-style interface via JSON UI (real item icons, stack counts, player inventory below; click-to-transfer)                                           | ✅ Done |
+| 4     | Hopper interaction — insertion from above and non-front sides, extraction from below, vanilla rate (1 item / 8 ticks per hopper), redstone-locked hoppers respected | ✅ Done |
+| 5     | Block placement on redstone activation (rising edge → place one block in front, random eligible slot, dispenser sounds)                                             | ✅ Done |
+| 6     | Edge cases — contents drop on any destruction (mining, explosions), rapid-pulse safe; placement-validity and protected-area items closed as documented limitations  | ✅ Done |
 
-See [docs/Minecraft Bedrock Add-on_ Placer Block.md](docs/Minecraft%20Bedrock%20Add-on_%20Placer%20Block.md) for the full specification.
+See [docs/Minecraft Bedrock Add-on\_ Placer Block.md](docs/Minecraft%20Bedrock%20Add-on_%20Placer%20Block.md) for the full specification.
 
 ### Known differences from a vanilla Dispenser
 
